@@ -13,7 +13,7 @@ function App() {
   // Fetch todos
   useEffect(() => {
     axios
-      .get("http://localhost:5000/api/todos")
+      .get(`${import.meta.env.VITE_API_URL}/api/todos`)
       .then((res) => setTodos(res.data))
       .catch((err) => console.log(err));
   }, []);
@@ -23,7 +23,7 @@ function App() {
     if (!title.trim()) return;
 
     axios
-      .post("http://localhost:5000/api/todos", { title })
+      .post(`${import.meta.env.VITE_API_URL}/api/todos`, { title })
       .then((res) => {
         setTodos([...todos, res.data]);
         setTitle("");
@@ -35,7 +35,7 @@ function App() {
   // Delete todo
   const deleteTodo = (id) => {
     axios
-      .delete(`http://localhost:5000/api/todos/${id}`)
+      .delete(`${import.meta.env.VITE_API_URL}/api/todos/${id}`)
       .then(() => {
         setTodos(todos.filter((todo) => todo._id !== id));
         toast.error("Todo deleted 🗑️");
@@ -81,7 +81,7 @@ function App() {
                 checked={todo.completed || false}
                 onChange={() => {
                   axios
-                    .put(`http://localhost:5000/api/todos/${todo._id}`, {
+                    .put(`${import.meta.env.VITE_API_URL}/api/todos/${todo._id}`, {
                       completed: !todo.completed,
                     })
                     .then((res) => {
@@ -106,7 +106,7 @@ function App() {
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       axios
-                        .put(`http://localhost:5000/api/todos/${todo._id}`, {
+                        .put(`${import.meta.env.VITE_API_URL}/api/todos/${todo._id}`, {
                           title: editTitle,
                         })
                         .then((res) => {
